@@ -36,6 +36,7 @@ h3{margin:1.2em 0 .5em;font-weight:700;font-size:1.15rem}
 .orta{max-width:34rem;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:1.5rem;text-align:left;animation:gir .35s var(--spring) both}
 .orta h2,.orta .buyuk,.hata{text-shadow:0 .08em 0 rgba(42,20,88,.35)}
 .alt,.mini,.not,small{color:rgba(255,255,255,.9)}
+.mini a{color:inherit}
 .giris{text-align:center;align-items:center;max-width:40rem}
 .giris .alt{font-size:1.2rem;max-width:26rem;margin:0}
 .giris .btn{width:min(26rem,100%);min-height:5.2rem;font-size:1.8rem;border-radius:var(--r3)}
