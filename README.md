@@ -1,6 +1,6 @@
 # Parti Odası
 
-Tarayıcıda oynanan Türkçe parti oyunu. Kurulum yok, ücretsiz: https://parti-odasi.netlify.app
+Tarayıcıda oynanan Türkçe parti oyunu. Kurulum yok, ücretsiz: https://parti-odasi.vercel.app
 
 - Biri oda kurar (telefon, TV ya da bilgisayar), diğerleri 4 harfli kodla katılır.
 - TV gerekmez; iki telefon yeter. Tek telefonu elden ele vererek de oynanır.

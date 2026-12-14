@@ -1613,12 +1613,12 @@ function paylasKarti(){
   });
   const od=oduller();
   if(od.length){yz(x,'Ödüller',1450,56,'#ffc800');od.forEach((t,i)=>yz(x,t,1540+i*80,46,'#fff','center',540,940))}
-  yz(x,'parti-odasi.netlify.app',1850,52,'#ffc800');
+  yz(x,location.host,1850,52,'#ffc800');
   paylas(c,'parti-odasi');
 }
 function davetGorseli(){
   if(!G)return;
-  const [c,x]=tuval(),url='https://parti-odasi.netlify.app/?oda='+G.kod;
+  const [c,x]=tuval(),url=location.origin+'/?oda='+G.kod;
   yz(x,'Parti Odası',190,130,'#ffc800');
   yz(x,'Odaya katıl',340,72);
   yz(x,[...G.kod].join(' '),570,300,'#ffffff');
@@ -1627,7 +1627,7 @@ function davetGorseli(){
     x.fillStyle='#fff';kt(x,190,790,700,700,50);x.drawImage(q,220,820,640,640);
   }catch(e){}
   yz(x,'Telefonla okut ya da',1600,50);
-  yz(x,'parti-odasi.netlify.app',1685,64,'#ffc800');
+  yz(x,location.host,1685,64,'#ffc800');
   yz(x,'adresine gidip kodu yaz',1770,50);
   paylas(c,'parti-davet-'+G.kod);
 }
