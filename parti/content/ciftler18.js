@@ -1,0 +1,11 @@
+(window.PAKETLER=window.PAKETLER||[]).push({id:"ciftler18",ad:"Çiftler İçin Sorular (+18)",aciklama:"Flörtöz, romantik sorular; yetişkin çiftler ve arkadaşlar için. İstemediğini pas geç.",motor:"kart",kategori:"18",minOyuncu:2,mod:"siradaki",items:[
+"Bu odada seni en çok çeken kişinin özelliği nedir? Kim olduğunu söylemeden anlat.","İlk buluşmada en çok neye dikkat edersin?","Sana en çok hangi iltifat çok yakışır?","Hayalindeki romantik akşam yemeği nasıl olurdu?","Flört ederken en büyük gücün ne?",
+"Hangi şarkı sende en romantik hisleri uyandırır?","Birinin seni ilk kez gerçekten etkilediği an neydi?","Mesajda ilk kez “seni düşündüm” demek zor mu, kolay mı? Anlat.","Hayalindeki romantik kaçamak nereye olurdu?","İlk bakışta aşka inanır mısın?",
+"En romantik jest sana göre nedir?","Birine flörtöz bir mesaj atarken ne yazarsın? Tahminini söyle.","Eski bir flörtünden öğrendiğin güzel bir şey neydi?","Sana göre gizemli biri neden çekicidir?","Hangi koku seni en çok etkiler?",
+"Birine en çok hangi şekilde “ilgi duyuyorum” dersin?","En tuhaf ama tatlı bir flört anın neydi?","Romantik bir film sahnesinde kendini nerede hayal edersin?","Bir partide göz göze gelince ne yaparsın?","Sevgilinin sana en çok güldüren yönü ne olurdu?",
+"Dans pistinde ilk adımı sen mi atarsın, o mu?","Hangi eski tatlı mesajı hâlâ saklıyorsun?","Birine vereceğin en güzel sürpriz ne olurdu?","Hayalindeki ilk öpücük nasıl olurdu? Şaka yollu anlat.",
+"Kendini ilişkide en çok neyle tanımlarsın: tutkulu mu, sakin mi?","Uzun mesafe ilişkiye ne dersin? Anlat.","Partnerin sana hangi küçük şeyle gününü güzelleştirir?","İlk kez sevdiğini söylemek senin için nasıl bir an olurdu?","Çekici bir gülüş mü, çekici bir ses mi? Seç ve nedenini söyle.",
+"Bir buluşmada hangi sessiz an en romantik olurdu?","Şu an odada kime “enerjini seviyorum” dersin? Söyle ya da pas.","Flört ederken en çok yaptığın hata nedir? Komik biçimde anlat.","Romantik bir hafta sonu için üç şey say.","Hangi ünlü çiftin hikâyesi seni en çok etkiler?",
+"Bir ilişkide en önemli üç şey nedir?","Sevgilin sana şarkı yazsa ne hakkında olurdu?","Aşk mı, arkadaşlık mı önce gelir? Savun.","En çok hangi hediye seni etkiler?","İlk buluşmada hangi mekânı seçerdin?",
+"Birine yazılacak en güzel aşk cümlesi sence nedir? Söyle.","Hayatında en çok aşkla ilgili ne öğrendin?"
+]});

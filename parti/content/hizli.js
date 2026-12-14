@@ -1,0 +1,1 @@
+(window.PAKETLER=window.PAKETLER||[]).push({id:"hizli",ad:"Hızlı Buton",aciklama:"Ekranda renkler akar. Hedef renk çıkınca ilk basan kazanır, erken basan puan kaybeder.",motor:"hizli",kategori:"genel",minOyuncu:2,items:["KIRMIZI","YEŞİL","MAVİ","SARI","MOR","TURUNCU"]});

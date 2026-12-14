@@ -1,0 +1,10 @@
+(window.PAKETLER=window.PAKETLER||[]).push({id:"benhic18",ad:"Ben Daha Önce Hiç (+18)",aciklama:"Flörtöz itiraflar; yetişkinler için. İstediğin zaman Pas de.",motor:"kart",kategori:"18",minOyuncu:2,mod:"evethayir",onek:"Ben daha önce hiç",items:[
+"ilk buluşmada heyecandan kekelemedim.","birine gizlice aşık olmadım.","gece yarısı eski sevgilimin profiline bakmadım.","ilk bakışta birinden etkilenmedim.","bir mesajı yüz kez okuyup cevap vermedim.",
+"birine şiir ya da şarkı gönderip kalbimi açmadım.","aşk acısıyla ağlamadım.","bir flört uygulaması denemedim.","bir sevgiliyi arkadaşlarla tanıştırmaktan çekinmedim.","bir buluşta yanlış kıyafet seçip pişman olmadım.",
+"birinin cevabını beklerken telefonu elimden bırakmadım.","sevdiğim kişinin adını boş bir kâğıda yazmadım.","aynı kişiye hem küsüp hem özlemedim.","yalnızca bir bakış için bir yere gitmedim.","romantik bir sürprizle birini şaşırtmadım.",
+"flörtte kıskançlık numarası yapmadım.","iki kişiye aynı anda hoşlanmadım.","ilk buluşmada hesabı ödemeyi tartışmadım.","bir kişi için kendimi tamamen değiştirmeye çalışmadım.","birinin gözlerine bakıp ne söyleyeceğimi unutmadım.",
+"sevdiğim kişiye \"yanlışlıkla\" mesaj atmadım.","bir sevgili için yağmurda beklemedim.","bir sevgililer günü hediyesini son dakikada almadım.","bir flört için yalan söylemedim.","birine ilk adımı atmak için günlerce cesaret toplamadım.",
+"sevgilimin arkadaşlarını etkilemek için uğraşmadım.","bir aşk filmi izleyip kendimi karakter yerine koymadım.","telefonda sabaha kadar konuşmadım.","birine gizli takma isim koymadım.","yanlış anlaşılan bir flört mesajı yollamadım.",
+"bir kişiyi görmek için yolumu değiştirmedim.","bir tatilde aşk yaşamadım.","\"yalnız kalırsam ne olur\" diye düşünüp korkmadım.","flört ederken şarkı sözü kullanmadım.","bir sevgiliyle kavga edip aynı gece barışmadım.",
+"birine hayran olup bunu söylemedim.","ilk buluşmadan önce aynada prova yapmadım.","bir kişinin kokusunu hatırlayıp gülümsemedim.","arkadaşımın sevgilisini kıskanmadım.","aşk hakkında bir günlük tutmadım."
+]});
