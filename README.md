@@ -55,4 +55,8 @@ TV gerekmez, iki telefon yeter. İsterseniz **tek telefonu** elden ele vererek d
 python -m http.server 8765 --directory parti
 ```
 
-Ardından `http://localhost:8765` adresini açın. Bağlantı için internet gerekir.
+Ardından `http://localhost:8765` adresini açın. Oda bağlantısı için internet gerekir. Dosyalar önbelleğe alındıktan sonra tek telefon modu çevrimdışı da çalışır.
+
+## Tarayıcı testi
+
+Yukarıdaki sunucu açıkken, Chrome ve Playwright kurulu bir ortamda depo kökünden `node tests/smoke.cjs` çalıştırın. Test altı ekran boyutunu, form doğrulamasını, tek telefon modunu, paket açılışlarını ve bağlantı hatalarını kontrol eder.

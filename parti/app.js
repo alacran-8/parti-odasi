@@ -117,8 +117,24 @@ const harf=(s,o)=>[...s].map((c,i)=>`<i style="--i:${i+o}">${c}</i>`).join('');
 function ana(){
   temizle();
   history.replaceState(null,'',location.pathname);
-  const oniz=Object.entries(MOTOR).map(([k,v])=>`<span class="och m-${k}">${MOTOR_IKON[k]} ${esc(v)}</span>`).join('');
-  app.innerHTML=`<section class="orta giris"><h1 class="logo" aria-label="Parti Odası"><span class="l1" aria-hidden="true">${harf('Parti',0)}</span><span class="l2" aria-hidden="true">${harf('Odası',5)}</span></h1><p class="alt">İki telefon yeter, TV varsa daha da keyifli. Kurulum yok, ücretsiz.</p><button class="btn b" id="kur">Oda Kur</button><form class="hizli-kat" id="hk"><input id="hkod" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="KOD" aria-label="4 harfli oda kodu"><button class="btn" id="kat">Odaya Katıl</button></form><button class="btn t" id="yer">Tek telefon<small>Telefonu elden ele verin</small></button><div class="oniz" aria-label="Oyun türleri">${oniz}</div><p class="mini">Biri oda kurar (telefon, TV ya da bilgisayar), diğerleri telefonla katılır. En fazla 12 kişi.</p><p class="mini"><a href="https://www.dilsadseker.dev/" target="_blank" rel="noopener">Dılşad Şeker</a> yapımı</p></section>`;
+  const eksik=document.querySelectorAll('script[src^="content/"]').length-(window.PAKETLER||[]).length;
+  const oniz=Object.entries(MOTOR).filter(([k])=>PAK.some(x=>x.motor===k)).map(([k,v])=>`<span class="och m-${k}">${MOTOR_IKON[k]} ${esc(v)}</span>`).join('');
+  app.innerHTML=`<section class="giris">
+    <div class="marka"><h1 class="logo" aria-label="Parti Odası"><span class="l1" aria-hidden="true">${harf('Parti',0)}</span><span class="l2" aria-hidden="true">${harf('Odası',5)}</span></h1>
+      <p class="alt">2–12 oyuncu · Kurulum yok</p>
+    </div>
+    <div class="secimler">
+      <button class="btn b" id="kur">Oda Kur<small>Arkadaşlarını kodla davet et</small></button>
+      <form class="hizli-kat" id="hk">
+        <input id="hkod" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="KOD" aria-label="4 harfli oda kodu">
+        <button class="btn" id="kat">Odaya Katıl</button>
+      </form>
+      <button class="btn t" id="yer">Tek telefon<small>Telefonu elden ele verin</small></button>
+    </div>
+    <details class="turler"><summary>Hangi oyunlar var?</summary><div class="oniz">${oniz}</div></details>
+    ${eksik>0?'<p role="alert">Bazı oyunlar yüklenemedi. <a href="">Tekrar yükle</a></p>':''}
+    <footer class="mini"><a href="https://www.dilsadseker.dev/" target="_blank" rel="noopener">Dılşad Şeker</a> yapımı</footer>
+  </section>`;
   $('#kur').onclick=odaKur;$('#yer').onclick=yerelKur;
   $('#hk').onsubmit=e=>{
     e.preventDefault();
@@ -136,7 +152,18 @@ function katilEkr(msg,onKod){
   const st={av:avTemiz(localStorage.getItem('tparti-av')||''),rc:rcTemiz(localStorage.getItem('tparti-rc')||'')};
   app.innerHTML=`<form class="orta" id="f"><h2>Odaya Katıl</h2>${msg?`<p class="hata" role="alert">${esc(msg)}</p>`:''}<label>Oda kodu<input id="k" maxlength="4" autocapitalize="characters" autocomplete="off" value="${esc(kod)}" required${msg&&!/isim/i.test(msg)?' aria-invalid="true"':''}></label><label>Adın<input id="a" maxlength="14" autocomplete="nickname" value="${esc(localStorage.getItem('tparti-ad')||'')}" required${msg&&/isim/i.test(msg)?' aria-invalid="true"':''}></label>${avSecHtml(st.av,st.rc)}<button class="btn b">Katıl</button><button type="button" class="btn" id="geri">Ana menü</button></form>`;
   avSecKur($('#f'),st,$('#a'));
-  $('#f').onsubmit=e=>{e.preventDefault();telBaglan($('#k').value.trim().toLocaleUpperCase('tr'),$('#a').value.trim(),st.av,st.rc)};
+  $('#f').onsubmit=e=>{
+    e.preventDefault();
+    const k=$('#k'),a=$('#a');
+    const kod=k.value.trim().toUpperCase(),ad=a.value.trim();
+    const alan=!/^[A-Z]{4}$/.test(kod)?k:!ad?a:null;
+    if(alan){
+      alan.setCustomValidity(alan===k?'Oda kodu 4 harften oluşur.':'Adını yaz.');
+      alan.oninput=()=>alan.setCustomValidity('');
+      alan.reportValidity();return;
+    }
+    telBaglan(kod,ad,st.av,st.rc);
+  };
   $('#geri').onclick=ana;
   if(msg){const i=$('[aria-invalid]');if(i){i.focus();i.select()}}
   else if(onKod&&onKod.length===4){const a=$('#a');if(a)a.focus()}
@@ -147,7 +174,8 @@ function telMesaj(m,geri){
   if(geri)$('#g').onclick=ana;
 }
 function telBaglan(kod,ad,av,rc){
-  if(!/^[A-Z]{4}$/.test(kod)||!ad)return katilEkr('Kod 4 harften oluşur, isim de gerekli.',kod);
+  if(!/^[A-Z]{4}$/.test(kod))return katilEkr('Oda kodu 4 harften oluşur.',kod);
+  if(!ad)return katilEkr('İsim gerekli.',kod);
   if(typeof Peer==='undefined')return hataGoster('PeerJS yüklenemedi. İnternet bağlantını kontrol et.');
   av=avTemiz(av!==undefined?av:(T?T.av:localStorage.getItem('tparti-av')||''));
   rc=rcTemiz(rc!==undefined?rc:(T?T.rc:localStorage.getItem('tparti-rc')||''));
@@ -159,18 +187,19 @@ function telBaglan(kod,ad,av,rc){
   temizle();
   const t=T={kod,ad,av,rc,tok,ok,v,yok};
   const kop=m=>{
-    if(T!==t||t.dur)return;
+    if(T!==t||t.dur||t.rt)return;
+    clearTimeout(t.ct);
     if(!t.ok)return katilEkr(m||'Bağlantı kurulamadı.',kod);
     telMesaj('Bağlantı koptu. Yeniden deneniyor…',true);
-    clearTimeout(t.rt);t.rt=setTimeout(()=>telBaglan(kod,ad,av,rc),2500);
+    t.rt=setTimeout(()=>telBaglan(kod,ad,av,rc),2500);
   };
   telMesaj('Bağlanıyor…',true);
-  t.ct=setTimeout(()=>{if(T===t&&!t.dur&&!t.acik)kop('Bağlantı zaman aşımına uğradı.')},12000);
+  t.ct=setTimeout(()=>kop('Bağlantı zaman aşımına uğradı.'),12000);
   const peer=t.peer=new Peer();
   peer.on('error',e=>{const y=e.type==='peer-unavailable';if(y&&++t.yok>=5)t.ok=false;kop(y?'Oda bulunamadı.':'Bağlantı hatası: '+e.type)});
   peer.on('open',()=>{
     const c=t.c=peer.connect(ON+kod,{reliable:true});
-    c.on('open',()=>{t.acik=true;clearTimeout(t.ct);c.send({t:'katil',ad,tok,av,rc})});
+    c.on('open',()=>{c.send({t:'katil',ad,tok,av,rc})});
     c.on('data',m=>telVeri(t,m));
     c.on('error',()=>kop());
     c.on('close',()=>kop());
@@ -214,7 +243,7 @@ function yansit(h){
   y.replaceChildren(...d.body.childNodes);
 }
 function telVeri(t,m){
-  if(T!==t)return;
+  if(T!==t||t.dur||t.rt)return;
   if(m.t==='yansi'){if(parent===window)yansit(m.h);return}
   if(m.t==='kapat'||m.t==='atildi')yansit('');
   if(m.t==='tamam'){clearTimeout(t.ct);t.ok=true;t.yok=0;t.ad=m.ad;t.av=avTemiz(m.av);t.rc=rcTemiz(m.rc);if(!t.v){telMesaj('Odadasın. Ekrana bak.');kumGoster(false)}}
@@ -283,26 +312,30 @@ function odaKur(){
   temizle();
   if(typeof Peer==='undefined')return hataGoster('PeerJS yüklenemedi. İnternet bağlantını kontrol et.');
   G={oy:Object.create(null),kat:'genel',yet:false,r:0,faz:'baglan'};
-  app.innerHTML='<section class="orta"><p class="buyuk">Oda hazırlanıyor…</p></section>';
+  app.innerHTML='<section class="orta"><p class="buyuk" role="status">Oda hazırlanıyor…</p><button class="btn" id="geri">Vazgeç</button></section>';
+  $('#geri').onclick=ana;
+  const dur=m=>{temizle();hataGoster(m)};
+  zm(()=>dur('Oda kurulamadı. İnternet bağlantını kontrol edip tekrar dene.'),12000);
   const g=G,H='ABCDEFGHJKLMNPRSTUVYZ';
   const dene=()=>{
     g.kod=Array.from({length:4},()=>H[Math.floor(Math.random()*H.length)]).join('');
     const p=g.peer=new Peer(ON+g.kod);
     p.on('open',()=>{if(G===g&&g.faz==='baglan')lobi()});
-    p.on('connection',baglan);
-    p.on('error',e=>{if(G!==g)return;if(e.type==='unavailable-id'){p.destroy();dene()}else if(g.faz==='baglan')hataGoster('Bağlantı hatası: '+e.type)});
+    p.on('connection',c=>{if(G===g&&g.peer===p)baglan(c);else c.close()});
+    p.on('error',e=>{if(G!==g||g.peer!==p)return;if(e.type==='unavailable-id'&&g.faz==='baglan'){p.destroy();dene()}else if(g.faz==='baglan')dur('Bağlantı hatası: '+e.type)});
     p.on('disconnected',()=>{if(G===g&&!p.destroyed)try{p.reconnect()}catch(e){}});
   };
   dene();
 }
 function baglan(c){
+  const oda=G;
   c.on('data',m=>{
-    if(!G||!m)return;
+    if(G!==oda||!m)return;
     if(m.t==='katil')return katil(c,m);
     const p=c._p;if(!p||p.conn!==c)return;
     if(m.t==='cevap'){if(!(G.ozel&&G.ozel(p,m)))cevap(p,m)}else if(m.t==='pas'&&G.pas)G.pas(p);
   });
-  c.on('close',()=>{const p=c._p;if(G&&p&&p.conn===c&&!p.atildi){p.bagli=false;duyur(p.ad+' bağlantısı koptu.');lobiCiz();kontrol()}});
+  c.on('close',()=>{const p=c._p;if(G===oda&&p&&p.conn===c&&!p.atildi){p.bagli=false;duyur(p.ad+' bağlantısı koptu.');lobiCiz();kontrol()}});
 }
 function katil(c,m){
   const ad=String(m.ad||'').trim().slice(0,14),key=ad.toLocaleLowerCase('tr');
@@ -335,7 +368,7 @@ function lobi(){
   zTemiz();clearInterval(G.zt);if(G.gece){G.gece.o=null;G.gece.son=0}G.faz='lobi';G.pakGor=false;G.r++;G.topla=null;G.pas=null;G.ozel=G.ct=null;
   Object.values(G.oy).forEach(p=>gonder(p,{tur:'bekle',m:'Oda hazır. Oyun seçilmesini bekle.'}));
   const url=location.href.split(/[?#]/)[0]+'?oda='+G.kod;
-  app.innerHTML=`<div class="lobi"><aside class="yan"><div class="etiket" id="kode">Oda kodu <small>(kopyalamak için dokun)</small></div><button type="button" class="kod" id="kodk" aria-label="Oda kodu ${G.kod}, kopyalamak için dokun" title="Kodu kopyala">${[...G.kod].map(c=>`<span>${c}</span>`).join('')}</button><div class="qrk"><canvas id="qr" width="240" height="240"></canvas></div><button type="button" class="btn k pay" id="pay">🔗 Davet linkini paylaş</button><p class="mini">Telefonla okut ya da ${esc(url.replace(/^https?:\/\//,'').split('?')[0])} adresine gidip kodu yaz.</p><button type="button" class="btn b" id="ben">📱 Ben de oynayacağım</button><h3>Oyuncular <span id="n"></span></h3><ul id="oyl" class="oyl"></ul></aside><section class="ana"><div class="arac"><div class="satir"><h2>Oyun seç</h2><details class="daha"><summary class="chip">☰ Menü</summary><div class="fil"><span class="sg">${msH()}<button class="btn k" id="yet"></button><button class="btn k" id="menu">Ana menüye dön</button></span></div><div class="fil" id="ek"></div></details></div><div class="fil" id="fil" role="group" aria-label="Oyun türü"></div></div><div id="kat"></div></section></div>`;
+  app.innerHTML=`<div class="lobi"><aside class="yan"><div class="etiket" id="kode">Oda kodu <small>(kopyalamak için dokun)</small></div><button type="button" class="kod" id="kodk" aria-label="Oda kodu ${G.kod}, kopyalamak için dokun" title="Kodu kopyala">${[...G.kod].map(c=>`<span>${c}</span>`).join('')}</button><div class="qrk"><canvas id="qr" width="240" height="240"></canvas></div><button type="button" class="btn k pay" id="pay">🔗 Davet linkini paylaş</button><p class="mini">QR kodu okut veya <b>${esc(location.host+location.pathname)}</b> adresinde kodu gir.</p><button type="button" class="btn b" id="ben">📱 Ben de oynayacağım</button><h3>Oyuncular <span id="n"></span></h3><ul id="oyl" class="oyl"></ul></aside><section class="ana"><div class="arac"><div class="satir"><h2>Oyun seç</h2><details class="daha"><summary class="chip">☰ Menü</summary><div class="fil"><span class="sg">${msH()}<button class="btn k" id="yet"></button><button class="btn k" id="menu">Ana menüye dön</button></span></div><div class="fil" id="ek"></div></details></div><div class="fil" id="fil" role="group" aria-label="Oyun türü"></div></div><div id="kat"></div></section></div>`;
   G.s1=G.s2=null;
   $('#menu').onclick=ana;$('#yet').onclick=yetToggle;$('#ben').onclick=benDe;
   let kt1=0,kt2=0;
@@ -370,7 +403,8 @@ function lobi(){
   };
   $('#fil').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;G.fil=c.dataset.f;lobiCiz();const n=$(`#fil [data-f="${G.fil||''}"]`);if(n)n.focus()};
   $('#kat').onclick=e=>katTik(e,basla);
-  try{QRCode.toCanvas($('#qr'),url,{width:240,margin:2})}catch(e){$('#qr').remove()}
+  const qr=$('#qr');
+  try{QRCode.toCanvas(qr,url,{width:240,margin:4},err=>{if(err)qr.parentElement.hidden=true})}catch(e){qr.parentElement.hidden=true}
   ekCiz();lobiCiz();
 }
 function lobiCiz(){
@@ -1036,7 +1070,7 @@ function yerelKur(){
   $('#ye').onsubmit=e=>{
     e.preventDefault();
     const i=$('#ya'),a=i.value.trim().slice(0,14),he=$('#he'),k=a.toLocaleLowerCase('tr');
-    he.textContent=!a?'':L.oy.length>=12?'En çok 12 oyuncu.':L.oy.some(p=>p.ad.toLocaleLowerCase('tr')===k)?'Bu isim zaten var.':'';
+    he.textContent=!a?'Oyuncunun adını yaz.':L.oy.length>=12?'En çok 12 oyuncu.':L.oy.some(p=>p.ad.toLocaleLowerCase('tr')===k)?'Bu isim zaten var.':'';
     i.focus();if(!a||he.textContent)return;
     L.oy.push({ad:a,puan:0,seri:0,av:avTemiz(st.av),rc:rcTemiz(st.rc)});
     i.value='';st.av='';st.rc='';guncAv();kaydet();yerelCiz();
@@ -1498,11 +1532,16 @@ const AZ_GOSTER='<button type="button" class="btn k tumb" data-t>← Daha az gö
 // ilk bakışta yalnız altı oyun: onlarca kart göz yormasın
 function sade(ml,pak){
   const l=['kart','quiz','blof','cizim','casus','bomba'].map(m=>{const a=ml.filter(x=>x.motor===m&&x.kategori==='genel');return a.find(x=>oynanir(x.id))||a[0]}).filter(Boolean);
-  return `<button type="button" class="btn b rast" data-r>🎲 Rastgele oyun</button><div class="pg">${l.map(pak).join('')}</div><button type="button" class="btn tumb" data-t>Tüm oyunlar (${ml.length})</button>`;
+  return `<div class="oyun-sec"><button type="button" class="btn b rast" data-r>🎲 Rastgele oyun</button><button type="button" class="btn tumb" data-t>Tüm oyunlar (${ml.length})</button></div><div class="pg">${l.map(pak).join('')}</div>`;
 }
 function katTik(e,f){
   const S=G||L,b=e.target.closest('button');if(!b||b.disabled)return;
-  if('t' in b.dataset){S.tum=!S.tum;S.fil='';return tazele()}
+  if('t' in b.dataset){
+    S.tum=!S.tum;S.fil='';tazele();
+    $(S.tum?'#fil button':'[data-r]').focus({preventScroll:true});
+    $('.ana').scrollIntoView({block:'start'});
+    return;
+  }
   if('r' in b.dataset){
     const l=TP().filter(x=>(x.kategori==='genel'||x.kategori==='ozel')&&oynanir(x.id));
     if(!l.length)return alert('Önce oyuncu gerekli: en az 2 kişi.');
@@ -1634,5 +1673,13 @@ function davetGorseli(){
 
 document.addEventListener('click',e=>{if(T&&e.target.closest('#cik')&&confirm('Odadan çıkılsın mı?'))ana()});
 addEventListener('beforeunload',e=>{if(G&&Object.keys(G.oy).length){e.preventDefault();e.returnValue=''}});
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  // İlk yüklemede dosyalar worker devreye girmeden önce alınmış olur.
+  const sw=navigator.serviceWorker;
+  sw.addEventListener('controllerchange',()=>{
+    const dosyalar=['./','style.css',...Array.from(document.scripts,s=>s.src).filter(url=>url.startsWith(location.origin+'/'))];
+    for(const url of dosyalar)fetch(url,{cache:'force-cache'}).catch(()=>{});
+  },{once:true});
+  sw.register('sw.js').catch(()=>{});
+}
 new URLSearchParams(location.search).get('oda')?katilEkr():ana();

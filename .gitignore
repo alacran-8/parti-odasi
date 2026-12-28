@@ -6,3 +6,6 @@
 /parti/.netlify/
 /parti/.orkestra/
 !/docs/
+!/tests/
+/tests/*
+!/tests/smoke.cjs
